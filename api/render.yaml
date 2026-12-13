@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: at3-student-b-mri-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.13
+      - key: GITHUB_URL
+        sync: false
+      - key: STUDENT_A_URL
+        sync: false
+      - key: STUDENT_C_URL
+        sync: false
+      - key: STUDENT_D_URL
+        sync: false

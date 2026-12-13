@@ -1,0 +1,86 @@
+{
+  "target": "Market Risk Index (MRI)",
+  "target_description": "MRI = 100 x (0.40 VRN + 0.30 DRN + 0.20 RRN + 0.10 GRN) measured 7 days after the prediction date; 0 = calm, 100 = extreme risk.",
+  "algorithm": "LightGBM Regressor",
+  "forecast_horizon": 7,
+  "features": [
+    "Return20",
+    "Volatility20",
+    "MaxDrawdown",
+    "GapRisk",
+    "TrendStrength",
+    "Return5",
+    "RelativeVolume",
+    "MRI_t"
+  ],
+  "feature_importance": {
+    "MRI_t": 0.4802,
+    "MaxDrawdown": 0.1994,
+    "Volatility20": 0.1121,
+    "TrendStrength": 0.0918,
+    "Return20": 0.0542,
+    "Return5": 0.0272,
+    "GapRisk": 0.0245,
+    "RelativeVolume": 0.0107
+  },
+  "feature_owners": {
+    "Return20": "Student A",
+    "Return5": "Student A",
+    "TrendStrength": "Student B",
+    "Volatility20": "Student C",
+    "MaxDrawdown": "Student C (from MaxPrice20)",
+    "GapRisk": "Student C",
+    "RelativeVolume": "Student D",
+    "MRI_t": "Derived from Student A and C features"
+  },
+  "classification_labels": null,
+  "hyperparameters": {
+    "n_estimators": 392,
+    "learning_rate": 0.00939761724898489,
+    "num_leaves": 29,
+    "max_depth": 12,
+    "min_child_samples": 161,
+    "subsample": 0.5368883046619256,
+    "colsample_bytree": 0.5607773244050118,
+    "reg_alpha": 4.865945238634893,
+    "reg_lambda": 0.41665605404888684,
+    "subsample_freq": 1,
+    "random_state": 42
+  },
+  "test_metrics": {
+    "MAE": 7.2131,
+    "RMSE": 9.1071,
+    "R2": 0.5733
+  },
+  "baseline_test_metrics": {
+    "Mean of train": {
+      "MAE": 15.5996,
+      "RMSE": 17.7705,
+      "R2": -0.6247
+    },
+    "Persistence (MRI in 7 days = today)": {
+      "MAE": 7.3602,
+      "RMSE": 10.0993,
+      "R2": 0.4753
+    },
+    "LightGBM (default)": {
+      "MAE": 8.4154,
+      "RMSE": 10.5291,
+      "R2": 0.4296
+    }
+  },
+  "training_period": [
+    "2014-12-17",
+    "2024-04-22"
+  ],
+  "tokens_trained_on": [
+    "BTC",
+    "DOGE",
+    "ETH",
+    "SOL",
+    "TRX",
+    "XLM",
+    "XMR",
+    "XRP"
+  ]
+}

@@ -1,0 +1,14 @@
+[project]
+name = "at3-student-b-mri-api"
+version = "1.0.0"
+description = "FastAPI service predicting the 7-day-ahead Market Risk Index (MRI) of a cryptocurrency with LightGBM"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi[standard]==0.139.0",
+    "uvicorn==0.50.0",
+    "pandas==2.2.2",
+    "lightgbm==4.6.0",
+    "scikit-learn==1.6.1",
+    "joblib==1.5.3",
+    "httpx",
+]
